@@ -1,6 +1,8 @@
 <?php
-
+use App\Http\Middleware\isAdmin;
 use App\Http\Middleware\isGuest;
+use App\Http\Middleware\isMurid;
+use App\Http\Middleware\isStaff;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,7 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'isGuest' => App\Http\Middleware\isGuest::class,
+            'isGuest' => isGuest::class,
+            'admin' => isAdmin::class,
+            'petugas' => isStaff::class,
+            'murid' => isMurid::class,
+
 
         ]);
     })

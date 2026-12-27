@@ -38,14 +38,13 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             if (Auth::user()->role === 'admin') {
-                return redirect()->route('admin.dashboard')
-                    ->with('success', 'Selamat datang Admin!');
+                return redirect()->route('admin.dashboard');
+
             } elseif (Auth::user()->role === 'petugas') {
-                return redirect()->route('petugas.dashboard')
-                    ->with('success', 'Selamat datang Petugas!');
+                return redirect()->route('petugas.dashboard');
+
             } else {
-                return redirect()->route('murid.dashboard')
-                    ->with('success', 'Selamat datang!');
+                return redirect()->route('murid.catalog');
             }
         }
 
